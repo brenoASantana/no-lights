@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/phase_2d/phase_2d.gd" id="1_phase"]
 [ext_resource type="Script" path="res://scenes/phase_2d/player_2d.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/pause/pause_menu.tscn" id="3_pause"]
 
 [sub_resource type="RectangleShape2D" id="TopBoundaryShape"]
 size = Vector2(1920, 40)
@@ -35,6 +36,8 @@ radius = 18.0
 
 [node name="Phase2D" type="Node2D"]
 script = ExtResource("1_phase")
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]
 
 [node name="Background" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(-960, -540, 960, -540, 960, 540, -960, 540)

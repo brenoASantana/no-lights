@@ -2,10 +2,13 @@
 
 [ext_resource type="FontFile" uid="uid://c5iaqtves12kf" path="res://assets/fonts/ShareTechMono-Regular.ttf" id="1_0uvmq"]
 [ext_resource type="Script" uid="uid://cpskdktncjjif" path="res://scenes/terminal/terminal_screen.gd" id="4_0u45f"]
+[ext_resource type="PackedScene" path="res://scenes/pause/pause_menu.tscn" id="5_pause"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2y7k8"]
 
 [node name="Terminal" type="Node2D" unique_id=1019128902]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
 
 [node name="TerminalScreen" type="RichTextLabel" parent="." unique_id=2138422795]
 anchors_preset = 15
