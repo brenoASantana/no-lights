@@ -40,6 +40,14 @@ func stop_music() -> void:
 	music_player.stream = null
 
 
+func play_sfx(sound: AudioStream) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = sound
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
 func _do_crossfade(_temp_music_player: AudioStreamPlayer, novo_player: AudioStreamPlayer) -> void:
 	if actual_tween:
 		actual_tween.kill()

@@ -1,59 +1,103 @@
 {
   "prologo": [
 	"O noticiário das oito prometeu que a escuridão do eclipse duraria apenas algumas horas. Eles mentiram.",
-	"O relógio no canto da tela pisca 08:42 da manhã, mas além do vidro da janela, o céu é um oceano absoluto e sufocante de piche. O Sol simplesmente desistiu de nascer.",
-	"Você afasta o mouse inútil para o lado, empurrando-o para as sombras da escrivaninha. Neste novo mundo, não há mais para onde apontar ou clicar.",
-	"Seus pulsos pesam e afundam sobre a madeira fria. O plástico áspero das teclas mecânicas é a única coisa tangível e real sob seus dedos.",
-	"O silêncio na casa é sepulcral, quebrado apenas pelo zumbido elétrico e pelo brilho neon verde deste velho monitor de tubo.",
-	"A temperatura despenca. O ar fica pesado, exigindo esforço para encher os pulmões.",
-    "A luz estática da tela projeta sua silhueta na parede atrás da cadeira... E então, você percebe que a sua sombra acabou de se mover, mas você não."
+	"O relógio marca 08:42, mas o céu continua completamente escuro.",
+	"A luz verde do velho monitor ilumina a escrivaninha. O silêncio da casa é interrompido apenas pelo zumbido elétrico do computador.",
+    "Você se levanta e percebe que a porta do escritório está destrancada. Talvez ainda exista uma saída desta casa."
   ],
   "comodos": {
 	"escritorio": {
-	  "descricao": "Seu santuário e sua prisão. O brilho verde do monitor banha a escrivaninha bagunçada. O ar cheira a poeira e ozônio. Há uma porta à sua frente, e uma janela pesada à esquerda.",
+	  "descricao": "O escritório está tomado pela poeira. O monitor continua aceso sobre a escrivaninha, e a porta aberta dá para um corredor estreito.",
 	  "olhar": {
-		"janela": "O vidro está embaçado e gelado. O breu lá fora é tão espesso que parece engolir a luz do monitor. Pela fresta, entra um cheiro forte de terra úmida e mato amassado.",
-		"porta": "Uma porta de madeira maciça. Trancada por dentro. A maçaneta de metal está coberta de condensação.",
-		"mesa": "O teclado clica sob seus dedos. Ao lado do monitor, há uma xícara de café frio e uma gaveta entreaberta.",
-		"chao": "Pilhas de papéis inúteis se perdem nas sombras do chão. Entre eles, um jornal que você não se lembra de ter trazido para dentro."
+		"computador": "O terminal exibe comandos simples. A última linha parece ter sido escrita por outra pessoa: 'não saia sem olhar para trás'.",
+		"mesa": "Há uma xícara de café frio e papéis antigos espalhados pela mesa."
 	  },
-	  "itens": {
-		"chave": {
-		  "texto": "Você puxa a gaveta emperrada da escrivaninha. Entre clipes enferrujados e fios antigos, você encontra a Chave do Escritório.",
-		  "event_sound": "pegar_chave"
-		},
-		"lanterna": {
-		  "texto": "Escondida atrás do monitor, você encontra uma lanterna plástica. O interruptor clica seco. Está sem pilhas.",
-		  "event_sound": "pegar_plastico"
-		}
-	  },
-	  "documentos": {
-		"jornal": {
-		  "texto": "É um diário local antigo, com as bordas rasgadas. A manchete alerta sobre o 'Terror do Norte'. As autoridades pedem calma diante dos relatos de assobios estridentes na madrugada... (O papel está manchado de lama fresca. Ela com certeza sabe que você está lendo isso).",
-		  "event_sound": "whisper_matinta"
-		}
-	  },
-	  "interacoes": {
-		"porta": {
-		  "requer": "chave",
-		  "texto_sucesso": "Você insere a chave e gira. A fechadura estala alto quebrando o silêncio. A porta do escritório se abre lentamente, revelando a escuridão densa do corredor.",
-		  "event_sound": "porta_destrancando",
-		  "texto_falha": "A maçaneta não cede. Você trancou a porta ontem à noite e precisa da chave para sair daqui."
+	  "saidas": {
+		"corredor": {
+		  "destino": "corredor"
 		}
 	  }
 	},
 	"corredor": {
-	  "descricao": "Um corredor longo e absurdamente estreito. O papel de parede floral descasca como pele morta. A partir daqui, você pode ir para o 'quarto', 'banheiro' ou tentar a 'sala'."
-	},
-	"quarto": {
-	  "descricao": "O ar aqui é ainda mais gélido. A cama está desarrumada, como se algo grande tivesse acabado de levantar dela."
+	  "descricao": "O corredor é longo e estreito. Uma porta de quarto está trancada. Ao lado dela, o banheiro e a sala permanecem acessíveis.",
+	  "olhar": {
+		"porta_quarto": "A porta do quarto está trancada. A fechadura parece antiga e precisa de uma chave."
+	  },
+	  "saidas": {
+		"escritorio": {
+		  "destino": "escritorio"
+		},
+		"banheiro": {
+		  "destino": "banheiro"
+		},
+		"quarto": {
+		  "destino": "quarto",
+		  "porta": "porta_quarto"
+		},
+		"sala": {
+		  "destino": "sala"
+		}
+	  },
+	  "interacoes": {
+		"porta_quarto": {
+		  "requer": "chave_quarto",
+		  "desbloqueia": "porta_quarto",
+		  "texto_sucesso": "A chave gira na fechadura. A porta do quarto está destrancada.",
+		  "texto_falha": "A porta continua trancada. Você precisa encontrar a chave do quarto."
+		}
+	  }
 	},
 	"banheiro": {
-	  "descricao": "O cheiro de mofo é sufocante. A água pinga lentamente da torneira. O espelho sobre a pia está estilhaçado."
+	  "descricao": "O banheiro cheira a mofo. A torneira pinga devagar e o espelho está coberto por manchas escuras.",
+	  "olhar": {
+		"pia": "Uma pequena chave está escondida atrás da torneira."
+	  },
+	  "itens": {
+		"chave_quarto": {
+		  "texto": "Você pega a chave escondida atrás da torneira. Ela deve abrir a porta do quarto."
+		}
+	  },
+	  "saidas": {
+		"corredor": {
+		  "destino": "corredor"
+		}
+	  }
+	},
+	"quarto": {
+	  "descricao": "O ar é gelado. A cama está desarrumada e o armário parece ter sido revistado às pressas.",
+	  "olhar": {
+		"armario": "No fundo do armário, você nota uma chave maior, marcada com um pequeno desenho da porta da frente."
+	  },
+	  "itens": {
+		"chave_entrada": {
+		  "texto": "Você encontra a chave da porta de entrada dentro do armário."
+		}
+	  },
+	  "saidas": {
+		"corredor": {
+		  "destino": "corredor"
+		}
+	  }
 	},
 	"sala": {
-	  "descricao": "A porta da rua está logo ali. Mas a mobília foi toda arrastada para bloqueá-la."
+	  "descricao": "A sala está em desordem. A porta de entrada está bloqueada por móveis, mas a chave pode destrancá-la.",
+	  "olhar": {
+		"porta_entrada": "A porta da frente está bloqueada. A fechadura tem o mesmo desenho da chave encontrada no quarto."
+	  },
+	  "saidas": {
+		"corredor": {
+		  "destino": "corredor"
+		}
+	  },
+	  "interacoes": {
+		"porta_entrada": {
+		  "requer": "chave_entrada",
+		  "destino": "fase2",
+		  "texto_sucesso": "Você destranca a porta e empurra os móveis. O ar frio da noite entra na casa. Do lado de fora, algo se move entre as árvores.",
+		  "texto_falha": "A porta não abre. Você precisa encontrar a chave da entrada."
+		}
+	  }
 	}
   },
-  "ajuda": "Comandos válidos: olhar [objeto], pegar [objeto], ler [documento], usar [item] [alvo]. Exemplo: 'olhar mesa'."
+  "ajuda": "Comandos: olhar [objeto], pegar [item], ler [documento], ir [comodo], usar [item] [alvo], inventario. Exemplo: usar chave_quarto porta_quarto."
 }

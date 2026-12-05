@@ -1,6 +1,6 @@
 extends Control
 
-@onready var volume_slider = $VBoxContainer/VolumeSlider # Ajuste para o caminho do seu nó
+@onready var volume_slider: HSlider = $MarginContainer/VBoxContainer/HBoxContainer/VolumeSlider
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
