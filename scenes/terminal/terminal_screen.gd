@@ -131,7 +131,7 @@ func _process_interaction(inventory_item: String, scenario_target: String) -> vo
 
 	var final_event: Callable = _event_sound_callback(interaction_data)
 	if interaction_data.get("destino", "") == "fase2":
-		final_event = Callable(self, "_start_phase_two")
+		final_event = Callable(self, "_finish_phase_one").bind(final_event)
 
 	_print_terminal(str(interaction_data["texto_sucesso"]), final_event)
 
@@ -183,7 +183,7 @@ func _event_sound_callback(event_data: Dictionary) -> Callable:
 	var event_sound: String = str(event_data["event_sound"])
 	var audio_path: String = "res://assets/audio/" + event_sound + ".ogg"
 	if not ResourceLoader.exists(audio_path):
-		push_error("Efeito sonoro não encontrado: " + audio_path)
+		push_warning("Gatilho de som '%s' aguarda o arquivo: %s" % [event_sound, audio_path])
 		return Callable()
 
 	var audio_stream: AudioStream = load(audio_path) as AudioStream
@@ -192,6 +192,12 @@ func _event_sound_callback(event_data: Dictionary) -> Callable:
 		return Callable()
 
 	return AudioGlobal.play_sfx.bind(audio_stream)
+
+
+func _finish_phase_one(event_callback: Callable) -> void:
+	if event_callback.is_valid():
+		event_callback.call()
+	_start_phase_two()
 
 
 func _start_phase_two() -> void:

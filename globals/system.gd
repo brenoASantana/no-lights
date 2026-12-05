@@ -14,7 +14,7 @@ var pages: Dictionary = { }
 
 var inventory: Array[String] = []
 var unlocked_doors: Array[String] = []
-var current_room: String = "escritorio" # O jogo sempre começa aqui
+var current_room: String = "quarto" # A primeira fase começa no quarto
 
 
 func _ready() -> void:
@@ -27,7 +27,7 @@ func start_new_game() -> void:
 	sanity = 100
 	inventory.clear()
 	unlocked_doors.clear()
-	current_room = "escritorio"
+	current_room = "quarto"
 
 
 func _process(_delta: float) -> void:
