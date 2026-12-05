@@ -1,46 +1,46 @@
 {
   "prologo": [
-    "O relógio digital marca 08:42. A notícia dizia que o eclipse terminaria antes do amanhecer. Já passou tempo demais.",
-    "Nenhum raio de sol atravessa as cortinas. O quarto permanece mergulhado numa escuridão tão completa que você já não sabe se é manhã ou noite.",
-    "Você chama por alguém. A casa não responde. Não há passos, vozes ou ruído de televisão — só o zumbido fraco do terminal ao lado da cama.",
-    "Então vem o assobio. Três notas finas, distantes, vindas de algum lugar além da janela.",
-    "Você espera. O som não se repete. Quando olha para a porta, percebe que ela está trancada.",
+	"O relógio digital marca 08:42. A notícia dizia que o eclipse terminaria antes do amanhecer. Já passou tempo demais.",
+	"Nenhum raio de sol atravessa as cortinas. O quarto permanece mergulhado numa escuridão tão completa que você já não sabe se é manhã ou noite.",
+	"Você chama por alguém. A casa não responde. Não há passos, vozes ou ruído de televisão — só o zumbido fraco do terminal ao lado da cama.",
+	"Então vem o assobio. Três notas finas, distantes, vindas de algum lugar além da janela.",
+	"Você espera. O som não se repete. Quando olha para a porta, percebe que ela está trancada.",
     "O terminal ainda aceita comandos. Talvez registrar o que vê ajude a manter a calma. Talvez encontrar a chave seja a única maneira de descobrir se há alguém lá fora."
   ],
   "comodos": {
-    "quarto": {
-      "descricao": "O quarto é pequeno, frio e silencioso. As cortinas fechadas não escondem a luz do dia; não existe luz do dia para esconder. Você está sozinho. A porta está trancada, e o terminal verde é a única coisa que ainda funciona.",
-      "olhar": {
-        "janela": {
-          "texto": "Você afasta a cortina. Do outro lado do vidro, o céu é uma massa escura sem lua, estrelas ou horizonte. Nenhuma luz alcança as casas vizinhas. Um assobio atravessa a rua: três notas, agora mais nítidas. Quando você prende a respiração, ele para.",
-          "event_sound": "assobio_distante"
-        },
-        "porta": "A porta está fechada por fora. A maçaneta não se move. Pela fresta inferior não entra luz alguma, mas, por um instante, você pensa ouvir alguém respirando do outro lado.",
-        "cama": "O colchão está frio. Uma das costuras perto do travesseiro parece ter sido aberta às pressas.",
-        "terminal": "A tela exibe apenas um cursor piscando. No reflexo escuro, por um instante, parece haver alguém atrás de você."
-      },
-      "itens": {
-        "chave_quarto": {
-          "texto": "Você abre a costura do colchão e encontra uma chave pequena. O metal está gelado demais para algo que ficou debaixo da cama.",
-          "event_sound": "chave_metalica"
-        }
-      },
-      "documentos": {
-        "bilhete": {
-          "texto": "A letra no papel é sua, embora você não se lembre de tê-lo escrito: 'Se ouvir o assobio, não responda. Se ele vier da porta, não abra.' A última palavra está borrada por uma mancha úmida.",
-          "event_sound": "assobio_proximo"
-        }
-      },
-      "interacoes": {
-        "porta": {
-          "requer": "chave_quarto",
-          "destino": "fase2",
-          "event_sound": "porta_range",
-          "texto_sucesso": "A chave gira. A porta se abre para uma escuridão igual à do quarto. Você não vê corredor algum — apenas sente o ar frio tocar seu rosto. O assobio soa outra vez, agora perto o bastante para parecer que alguém está do lado de fora. Você atravessa a soleira.",
-          "texto_falha": "A fechadura não cede. A porta continua trancada; falta encontrar a chave."
-        }
-      }
-    }
+	"quarto": {
+	  "descricao": "O quarto é pequeno, frio e silencioso. As cortinas fechadas não escondem a luz do dia; não existe luz do dia para esconder. Você está sozinho. A porta está trancada, e o terminal verde é a única coisa que ainda funciona.",
+	  "olhar": {
+		"janela": {
+		  "texto": "Você afasta a cortina. Do outro lado do vidro, o céu é uma massa escura sem lua, estrelas ou horizonte. Nenhuma luz alcança as casas vizinhas. Um assobio atravessa a rua: três notas, agora mais nítidas. Quando você prende a respiração, ele para.",
+		  "event_sound": "assobio_distante"
+		},
+		"porta": "A porta está fechada por fora. A maçaneta não se move. Pela fresta inferior não entra luz alguma, mas, por um instante, você pensa ouvir alguém respirando do outro lado.",
+		"cama": "O colchão está frio. Uma das costuras perto do travesseiro parece ter sido aberta às pressas.",
+		"terminal": "A tela exibe apenas um cursor piscando. No reflexo escuro, por um instante, parece haver alguém atrás de você."
+	  },
+	  "itens": {
+		"chave_quarto": {
+		  "texto": "Você abre a costura do colchão e encontra uma chave pequena. O metal está gelado demais para algo que ficou debaixo da cama.",
+		  "event_sound": "chave_metalica"
+		}
+	  },
+	  "documentos": {
+		"bilhete": {
+		  "texto": "A letra no papel é sua, embora você não se lembre de tê-lo escrito: 'Se ouvir o assobio, não responda. Se ele vier da porta, não abra.' A última palavra está borrada por uma mancha úmida.",
+		  "event_sound": "assobio_proximo"
+		}
+	  },
+	  "interacoes": {
+		"porta": {
+		  "requer": "chave_quarto",
+		  "destino": "fase2",
+		  "event_sound": "porta_range",
+		  "texto_sucesso": "A chave gira. A porta se abre para uma escuridão igual à do quarto. Você não vê corredor algum — apenas sente o ar frio tocar seu rosto. O assobio soa outra vez, agora perto o bastante para parecer que alguém está do lado de fora. Você atravessa a soleira.",
+		  "texto_falha": "A fechadura não cede. A porta continua trancada; falta encontrar a chave."
+		}
+	  }
+	}
   },
   "ajuda": "Comandos: olhar [objeto], pegar [item], ler [documento], usar [item] [alvo], inventario. Experimente: olhar janela, olhar cama, pegar chave_quarto, ler bilhete e usar chave_quarto porta."
 }
