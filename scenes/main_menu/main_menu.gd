@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
@@ -21,6 +21,7 @@ func _process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	# 1. Sequestra e oculta o mouse instantaneamente!
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	System.start_new_game()
 
 	get_tree().change_scene_to_file("res://scenes/terminal/terminal.tscn")
 

@@ -1,57 +1,17 @@
-[gd_scene format=3 uid="uid://j6etaulfsqvh"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cehuxo7m4vuja" path="res://scenes/options/options.gd" id="1_qe4tn"]
-[ext_resource type="FontFile" uid="uid://c5iaqtves12kf" path="res://assets/fonts/ShareTechMono-Regular.ttf" id="2_kmbin"]
+[ext_resource type="Script" path="res://scenes/options/options.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/options/options_panel.tscn" id="2_panel"]
 
-[node name="Options" type="Control" unique_id=188250370]
+[node name="Options" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_qe4tn")
+script = ExtResource("1_script")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=595110809]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="OptionsPanel" parent="." instance=ExtResource("2_panel")]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=599119645]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1499414760]
-layout_mode = 2
-
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=875147166]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1463519883]
-layout_mode = 2
-
-[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=56620491]
-layout_mode = 2
-size_flags_vertical = 3
-max_value = 1.0
-step = 0.01
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=99047818]
-layout_mode = 2
-
-[node name="HSlider" type="HSlider" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1172502136]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1704549039]
-layout_mode = 2
-
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2001880306]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0, 1, 0, 1)
-theme_override_fonts/font = ExtResource("2_kmbin")
-theme_override_font_sizes/font_size = 48
-text = "Voltar ao menu"
-
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/HBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="back_requested" from="OptionsPanel" to="." method="_on_options_panel_back_requested"]

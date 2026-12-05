@@ -2,7 +2,6 @@
 
 [ext_resource type="FontFile" uid="uid://c5iaqtves12kf" path="res://assets/fonts/ShareTechMono-Regular.ttf" id="1_8n0nl"]
 [ext_resource type="Script" uid="uid://54mx801twrmt" path="res://scenes/credits/credits.gd" id="1_c8xcy"]
-[ext_resource type="AudioStream" uid="uid://b3204tne73rlq" path="res://assets/audio/Library Studies - Pentagram Home Video/The Closed Gate.ogg" id="2_8n0nl"]
 
 [node name="Credits" type="Control" unique_id=355567958]
 layout_mode = 3
@@ -59,10 +58,5 @@ theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_fonts/font = ExtResource("1_8n0nl")
 theme_override_font_sizes/font_size = 48
 text = "Voltar ao menu"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2127701474]
-stream = ExtResource("2_8n0nl")
-volume_db = -15.0
-autoplay = true
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
